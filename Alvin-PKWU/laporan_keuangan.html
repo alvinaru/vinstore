@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Keuangan - VinStore</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-chart-line"></i> Laporan Keuangan VinStore</h1>
+            <p>Channel TV & Musik Premium • Periode: Oktober 2024</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Summary Cards -->
+        <section class="features" style="margin: 2rem 0;">
+            <div class="feature-card">
+                <div class="feature-icon" style="color: #10B981;"><i class="fas fa-arrow-up"></i></div>
+                <h3>Total Pendapatan</h3>
+                <p class="price-amount" id="totalIncome">Rp 12.450.000</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="color: #EF4444;"><i class="fas fa-arrow-down"></i></div>
+                <h3>Total Pengeluaran</h3>
+                <p class="price-amount" id="totalExpense">Rp 2.850.000</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="color: #F59E0B;"><i class="fas fa-coins"></i></div>
+                <h3>Keuntungan Bersih</h3>
+                <p class="price-amount" id="totalProfit">Rp 9.600.000</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="color: #3B82F6;"><i class="fas fa-percentage"></i></div>
+                <h3>Margin Keuntungan</h3>
+                <p class="price-amount" style="font-size: 2rem;">77.1%</p>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="form-section" style="margin: 2rem 0;">
+            <h2><i class="fas fa-chart-pie"></i> Visualisasi Keuangan</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 2rem;">
+                <div>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+                <div>
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transactions Table -->
+        <section class="form-section">
+            <h2><i class="fas fa-table"></i> Daftar Transaksi (20 Terakhir)</h2>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow);">
+                    <thead>
+                        <tr style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;">
+                            <th style="padding: 1rem; text-align: left;">Tanggal</th>
+                            <th style="padding: 1rem; text-align: left;">Pelanggan</th>
+                            <th style="padding: 1rem; text-align: left;">Paket</th>
+                            <th style="padding: 1rem; text-align: right;">Nominal</th>
+                            <th style="padding: 1rem; text-align: center;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTable">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Actions -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <button onclick="printReport()" class="btn-modern" style="max-width: 300px; font-size: 1.2rem;">
+                <i class="fas fa-print"></i> Cetak / Export PDF Laporan
+            </button>
+            <a href="index.html" class="btn-modern" style="max-width: 250px; margin-left: 1rem; display: inline-block;">
+                <i class="fas fa-home"></i> Kembali ke Dashboard
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 VinStore. Laporan Keuangan Otomatis. 
+            <a href="https://wa.me/6285780383647" style="color: var(--accent);">📱 Kontak Admin</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample Data (Real app would fetch from backend/DB)
+        const financialData = {
+            summary: {
+                income: 12450000,
+                expense: 2850000,
+                profit: 9600000,
+                margin: 77.1
+            },
+            transactions: [
+                {date: '29/10/2024 18:30', customer: 'Budi Santoso', paket: 'Spotify 3bln', amount: 215750, status: 'Lunas'},
+                {date: '29/10/2024 17:45', customer: 'Sari Wijaya', paket: 'Netflix 3bln', amount: 149000, status: 'Lunas'},
+                {date: '28/10/2024 22:15', customer: 'Andi Pratama', paket: 'Combo 3bln', amount: 140000, status: 'Lunas'},
+                {date: '28/10/2024 14:20', customer: 'Rina Kurnia', paket: 'Spotify Mode', amount: 79900, status: 'Lunas'},
+                {date: '27/10/2024 20:05', customer: 'Dedi Rahman', paket: 'Netflix Mode', amount: 54000, status: 'Lunas'},
+                {date: '27/10/2024 16:30', customer: 'Lina Sari', paket: 'StreamX Combo', amount: 50000, status: 'Lunas'},
+                {date: '26/10/2024 19:10', customer: 'Eko Prasetyo', paket: 'Spotify 3bln', amount: 215750, status: 'Lunas'},
+                {date: '26/10/2024 12:45', customer: 'Maya Lestari', paket: 'Netflix Mode', amount: 54000, status: 'Lunas'},
+                {date: '25/10/2024 21:30', customer: 'Fajar Nugroho', paket: 'Combo 3bln', amount: 140000, status: 'Pending'},
+                {date: '25/10/2024 15:20', customer: 'Nita Dewi', paket: 'Spotify Mode', amount: 79900, status: 'Lunas'},
+                {date: '24/10/2024 23:00', customer: 'Hendra Gunawan', paket: 'Netflix 3bln', amount: 149000, status: 'Lunas'},
+                {date: '24/10/2024 18:15', customer: 'Putri Amelia', paket: 'StreamX Combo', amount: 50000, status: 'Lunas'},
+                {date: '23/10/2024 20:40', customer: 'Ricky Chandra', paket: 'Spotify 3bln', amount: 215750, status: 'Lunas'},
+                {date: '23/10/2024 13:55', customer: 'Sinta Rahayu', paket: 'Combo 3bln', amount: 140000, status: 'Lunas'},
+                {date: '22/10/2024 19:25', customer: 'Tono Suparman', paket: 'Netflix Mode', amount: 54000, status: 'Lunas'},
+                {date: '22/10/2024 17:10', customer: 'Umi Kartika', paket: 'Spotify Mode', amount: 79900, status: 'Lunas'},
+                {date: '21/10/2024 21:50', customer: 'Vino Aditya', paket: 'Netflix 3bln', amount: 149000, status: 'Lunas'},
+                {date: '21/10/2024 14:35', customer: 'Wulan Trisnawati', paket: 'StreamX Combo', amount: 50000, status: 'Lunas'},
+                {date: '20/10/2024 18:20', customer: 'Xavier Lim', paket: 'Combo 3bln', amount: 140000, status: 'Lunas'},
+                {date: '20/10/2024 16:05', customer: 'Yanti Permata', paket: 'Spotify 3bln', amount: 215750, status: 'Lunas'}
+            ]
+        };
+
+        // Populate summary
+        window.onload = function() {
+            document.getElementById('totalIncome').textContent = `Rp ${financialData.summary.income.toLocaleString('id-ID')}`;
+            document.getElementById('totalExpense').textContent = `Rp ${financialData.summary.expense.toLocaleString('id-ID')}`;
+            document.getElementById('totalProfit').textContent = `Rp ${financialData.summary.profit.toLocaleString('id-ID')}`;
+
+            // Transactions table
+            const tbody = document.getElementById('transactionsTable');
+            financialData.transactions.slice(0, 20).forEach(tx => {
+                const row = tbody.insertRow();
+                row.innerHTML = `
+                    <td style="padding: 1rem;">${tx.date}</td>
+                    <td style="padding: 1rem;">${tx.customer}</td>
+                    <td style="padding: 1rem;">${tx.paket}</td>
+                    <td style="padding: 1rem; text-align: right;">Rp ${tx.amount.toLocaleString('id-ID')}</td>
+                    <td style="padding: 1rem; text-align: center;">
+                        <span style="color: ${tx.status === 'Lunas' ? '#10B981' : '#F59E0B'}; font-weight: 600;">${tx.status}</span>
+                    </td>
+                `;
+            });
+
+            // Charts
+            const ctx1 = document.getElementById('revenueChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'pie',
+                data: {
+                    labels: ['Spotify', 'Netflix', 'Combo'],
+                    datasets: [{
+                        data: [5200000, 3800000, 3450000],
+                        backgroundColor: ['#10B981', '#EF4444', '#A78BFA']
+                    }]
+                },
+                options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
+            });
+
+            const ctx2 = document.getElementById('monthlyChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'bar',
+                data: {
+                    labels: ['Wk1', 'Wk2', 'Wk3', 'Wk4'],
+                    datasets: [{
+                        label: 'Pendapatan',
+                        data: [2800000, 3200000, 3100000, 3350000],
+                        backgroundColor: '#10B981'
+                    }]
+                },
+                options: { responsive: true, scales: { y: { beginAtZero: true } } }
+            });
+
+            // Load theme
+            if (localStorage.getItem('theme') === 'dark' || window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                document.querySelector('.theme-toggle i').className = 'fas fa-sun';
+            }
+        };
+
+        // Print report
+        function printReport() {
+            window.print();
+        }
+
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.querySelector('.theme-toggle i');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+    </script>
+
+    <style>
+        @media print {
+            body * { visibility: visible !important; }
+            .theme-toggle, footer { display: none !important; }
+            .container { max-width: none !important; }
+            table { font-size: 0.9rem !important; }
+            canvas { max-height: 300px !important; }
+        }
+    </style>
+

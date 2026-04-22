@@ -1,12 +1,8 @@
-# Tambahkan QRIS WhatsApp - Implementation Plan (Updated per Feedback)
+# Laporan Keuangan - Implementation Plan
 
-## Steps to Complete:
+## Steps (Approved Plan):
 
-- [x] 1. Create this TODO.md ✅
-- [x] 2. Update style.css - Add QRIS image styles ✅
-- [x] 3. Edit confirm.html - Add QRIS initially ✅
-- [x] 4. Move/add QRIS to index.html form section per feedback ✅
-  - QRIS section after form button, before testimonials
-  - Uses same qris-container/qris-img styles
-- [x] 5. Test full flow ✅
-- [x] 6. Final completion
+- [x] 1. Create laporan_keuangan.html (financial report page with summary, table, charts) ✅
+- [x] 2. Edit index.html (add link to laporan_keuangan.html in footer) ✅
+- [x] 3. Test page (open laporan_keuangan.html, verify charts, print, responsive) ✅
+- [x] 4. Update TODO.md & complete task ✅
