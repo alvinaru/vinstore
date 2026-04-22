@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VinStore - Channel TV & Musik Premium | Kualitas HD 4K</title>
+    <meta name="description" content="Nikmati 100+ Channel TV dan Streaming Musik Tanpa Iklan dengan kualitas HD & 4K. Mulai dari Rp50.000/bulan!">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-play-circle"></i> VinStore </h1>
+            <p>Channel TV & Musik Premium • Tanpa Iklan • HD & 4K</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2>Nikmati Hiburan Premium Tanpa Batas!</h2>
+            <p class="lead">100+ Channel TV Langsung • Musik Hi-Fi • Multi-Device</p>
+            <div style="margin-top: 2rem;">
+                <span class="btn-modern" onclick="scrollToForm()">Mulai Berlangganan</span>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <h3>100+ Channel TV</h3>
+                <p>Olahraga, Berita, Film, Anak, Hiburan - Semua dalam satu aplikasi</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-music"></i>
+                </div>
+                <h3>Musik Tanpa Iklan</h3>
+                <p>Streaming lagu favorit dengan kualitas audio terbaik, tanpa gangguan iklan</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-hd-desktop"></i>
+                </div>
+                <h3>Kualitas HD & 4K</h3>
+                <p>Pengalaman tontonan ultra jernih di semua device Anda</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Multi-Device</h3>
+                <p>Tonton di HP, Tablet, Laptop, Smart TV - sinkron sempurna</p>
+            </div>
+        </section>
+
+        <!-- Modern Form Section -->
+        <section class="form-section" id="formSection">
+            <h2><i class="fas fa-credit-card"></i> Form Transaksi</h2>
+            <form id="transactionForm" onsubmit="handleSubmit(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <i class="fas fa-user form-icon"></i>
+                        <input type="text" id="nama" placeholder="Nama Lengkap" required maxlength="50">
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-envelope form-icon"></i>
+                        <input type="email" id="email" placeholder="Email Aktif" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-phone form-icon"></i>
+                        <input type="tel" id="phone" placeholder="No. WhatsApp" required>
+                    </div>
+                    <div class="form-group">
+                        <i class="fas fa-box form-icon"></i>
+                <select id="paket" required>
+                    <option value="">Pilih Paket</option>
+                            <option value="spotify|79900">🎵 Spotify Mode - Rp 79.900/bulan</option>
+                            <option value="netflix|54000">📺 Netflix Mode - Rp 54.000/bulan</option>
+                    <option value="combo|50000">🎬 StreamX Combo - Rp 50.000/bulan</option>
+                    <option value="spotify3|215750">🎵 Spotify 3bln - Rp 215.750 (Hemat 10%)</option>
+                    <option value="netflix3|149000">📺 Netflix 3bln - Rp 149.000 (Hemat 8%)</option>
+                    <option value="combo3|140000">🎬 Combo 3bln - Rp 140.000 (Hemat 10%)</option>
+                </select>
+                    </div>
+                </div>
+                <div style="text-align: center; margin: 2rem 0; padding: 1.5rem; background: linear-gradient(135deg, var(--purple), var(--accent)); border-radius: 12px;">
+                    <p><strong>Total: <span id="totalPreview">Rp 0</span></strong></p>
+                </div>
+                <button type="submit" class="btn-modern">
+                    <i class="fas fa-arrow-right"></i> Beli Sekarang & Konfirmasi Pembayaran
+                </button>
+            </form>
+
+            <!-- QRIS WhatsApp Section -->
+            <div class="qris-section" style="margin-top: 2rem; text-align: center; padding: 2rem; background: linear-gradient(135deg, #000000, #a4f5c0); border-radius: 20px;">
+                <h3 style="margin-bottom: 1.5rem; color: #059669;"><i class="fas fa-qrcode" style="margin-right: 0.5rem;"></i> Bayar via QRIS WhatsApp</h3>
+                <div class="qris-container">
+                    <img src="QRIS.png" alt="QRIS WhatsApp VinStore" class="qris-img">
+                    <p class="qris-label">Scan QRIS (Bayar sesuai Total Pesanan)</p>
+                </div>
+                <p style="font-size: 0.95rem; color: var(--text-light); margin-top: 1.5rem; max-width: 300px; margin-left: auto; margin-right: auto;">
+                    📱 <strong>Scan langsung</strong> via WhatsApp / Kamera HP<br>
+                    💰 <strong>Transfer tepat</strong> sesuai nominal total di atas
+                </p>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section style="margin: 4rem 1rem;">
+            <h2 style="text-align: center; margin-bottom: 3rem; font-size: 2.5rem;">Ulasan Pelanggan</h2>
+            <div class="features" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <div class="feature-card">
+                    <p>"StreamX bener-bener worth it! Channel lengkap, musiknya jernih banget!"</p>
+                    <div style="margin-top: 1.5rem; font-weight: 600;">⭐⭐⭐⭐⭐ Budi S.</div>
+                </div>
+                <div class="feature-card">
+                    <p>"4K nya mantap di Smart TV. Gak ada buffering sama sekali."</p>
+                    <div style="margin-top: 1.5rem; font-weight: 600;">⭐⭐⭐⭐⭐ Sari W.</div>
+                </div>
+                <div class="feature-card">
+                    <p>"Paket 3 bulan hemat banget. Customer service responsive."</p>
+                    <div style="margin-top: 1.5rem; font-weight: 600;">⭐⭐⭐⭐⭐ Andi P.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 StreamX. Semua hak dilindungi. <br> 
+            <a href="https://wa.me/6285780383647?text=Saya%20ingin%20order%20aplikasi%20premium%20anda" style="color: var(--accent);" title="Chat WhatsApp">
+                📱 WhatsApp Order: 085780383647
+            </a></p>
+                <div class="social-icons">
+                    <a href="https://wa.me/6285780383647?text=Saya%20ingin%20order%20aplikasi%20premium%20anda" title="Chat WhatsApp Order"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll to form
+        function scrollToForm() {
+            document.getElementById('formSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Select package from pricing card
+        function selectPackage(value) {
+            scrollToForm();
+            setTimeout(() => {
+                const select = document.getElementById('paket');
+                select.value = value;
+                select.dispatchEvent(new Event('change'));
+            }, 500);
+        }
+
+        // Dynamic pricing preview
+        function updatePreview(cardNum) {
+            const select = document.getElementById(`packageSelect${cardNum}`);
+            // Preview logic (visual only)
+        }
+
+        // Form handling with validation & localStorage
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const paketValue = document.getElementById('paket').value;
+            const [paketName, totalStr] = paketValue ? paketValue.split('|') : ['', ''];
+            const total = parseInt(totalStr) || 0;
+            
+            const formData = {
+                nama: document.getElementById('nama').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                paket: paketName,
+                total: total,
+                timestamp: new Date().toLocaleString('id-ID')
+            };
+
+            // Client-side validation
+            if (!formData.nama || !formData.email || !formData.phone || !paketName) {
+                alert('Mohon lengkapi semua field!');
+                return;
+            }
+
+            // Save to localStorage
+            localStorage.setItem('streamx_order', JSON.stringify(formData));
+            
+            // Navigate to confirm
+            window.location.href = 'confirm.html';
+        }
+
+        // Real-time total preview
+        document.getElementById('paket').addEventListener('change', function() {
+            const [months, total] = this.value.split('|');
+            document.getElementById('totalPreview').textContent = `Rp ${parseInt(total).toLocaleString('id-ID')}`;
+        });
+
+        // Theme toggle
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.querySelector('.theme-toggle i');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('.theme-toggle i').className = 'fas fa-sun';
+        }
+
+        // Form input animations
+        document.querySelectorAll('input, select').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'scale(1.02)';
+            });
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'scale(1)';
+            });
+        });
+    </script>

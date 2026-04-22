@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Pembayaran - VinStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <div class="confirm-card">
+            <h2><i class="fas fa-receipt"></i> Konfirmasi Pesanan</h2>
+            
+            <!-- Order Summary -->
+            <div style="background: linear-gradient(135deg, var(--purple), var(--accent)); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0; text-align: left;">
+                <h3 style="color: white; margin-bottom: 1rem;"><i class="fas fa-user-check"></i> Detail Pesanan</h3>
+                <div style="color: white; line-height: 2;">
+                    <div><strong>Nama:</strong> <span id="confirmNama">Loading...</span></div>
+                    <div><strong>Email:</strong> <span id="confirmEmail">Loading...</span></div>
+                    <div><strong>WhatsApp:</strong> <span id="confirmPhone">Loading...</span></div>
+                    <div><strong>Paket:</strong> <span id="confirmPaket">Loading...</span></div>
+                    <div style="font-size: 1.2rem; margin-top: 1rem; padding-top: 1rem; border-top: 2px solid rgba(255,255,255,0.3);">
+                        <strong>Total: Rp <span id="confirmTotal">0</span></strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bank Transfer Details -->
+            <div class="bank-details">
+                <h3 style="margin-bottom: 1rem;"><i class="fas fa-university"></i> Transfer ke Rekening:</h3>
+                <div style="font-size: 1.3rem; font-weight: 700; color: #DC2626; margin-bottom: 1rem;">
+                    BCA 1234 5678 90<br>
+                    <small style="font-weight: 400; font-size: 1rem;">a/n VinStore</small>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.5rem;">
+                    <div style="text-align: center;">
+                        <div class="qris-container">
+                            <img src="QRIS.png" alt="QRIS WhatsApp" class="qris-img">
+                            <p class="qris-label">QRIS WhatsApp</p>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 0.5rem;">Scan via WhatsApp/Camera</p>
+                    </div>
+                    <div style="text-align: center;">
+                        <i class="fas fa-mobile-alt" style="font-size: 3rem; color: #7C3AED;"></i>
+                        <p>M-BCA</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Timer -->
+            <div style="background: linear-gradient(135deg, #FEF3C7, #FDE68A); padding: 1.5rem; border-radius: 12px; margin: 2rem 0; text-align: center;">
+                <p><strong><i class="fas fa-clock"></i> Selesaikan pembayaran dalam:</strong></p>
+                <div id="paymentTimer" style="font-size: 2.5rem; font-weight: 700; color: #DC2626; margin-top: 0.5rem;">15:00</div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap;">
+                <a href="index.html" class="btn-modern" style="flex: 1; text-align: center; text-decoration: none;">
+                    <i class="fas fa-arrow-left"></i> Kembali
+                </a>
+                <a href="receipt.html" class="btn-modern" style="flex: 1.5; text-align: center; text-decoration: none;" onclick="markAsPaid()">
+                    <i class="fas fa-check-circle"></i> ✅ Sudah Transfer
+                </a>
+                <a href="https://wa.me/6285780383647?text=Saya%20ingin%20order%20aplikasi%20premium%20anda" class="btn-modern" style="flex: 1; text-align: center; text-decoration: none;">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+
+            <div style="margin-top: 2rem; padding: 1rem; background: #ECFCCB; border-radius: 8px; font-size: 0.9rem;">
+                <i class="fas fa-info-circle" style="color: #16A34A;"></i>
+                <a href="https://wa.me/6285780383647?text=Saya%20ingin%20order%20aplikasi%20premium%20anda%20-%20Nama%3A%20%5Bnama%5D%2C%20Paket%3A%20%5Bpilihan%5D%2C%20Total%3A%20Rp%20%5Btotal%5D.%20Sudah%20kirim%20bukti%20transfer" style="color: #059669; font-weight: 600;">
+                    📱 Chat WhatsApp & Kirim Bukti: 085780383647
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load order data
+        window.onload = function() {
+            const orderData = JSON.parse(localStorage.getItem('streamx_order'));
+            if (orderData) {
+                document.getElementById('confirmNama').textContent = orderData.nama;
+                document.getElementById('confirmEmail').textContent = orderData.email;
+                document.getElementById('confirmPhone').textContent = orderData.phone;
+                document.getElementById('confirmPaket').textContent = orderData.paket;
+                document.getElementById('confirmTotal').textContent = parseInt(orderData.total).toLocaleString('id-ID');
+            } else {
+                alert('Data pesanan tidak ditemukan! Silakan kembali ke halaman utama.');
+                window.location.href = 'index.html';
+            }
+
+            // Payment timer (15 minutes)
+            let timeLeft = 15 * 60;
+            const timerElement = document.getElementById('paymentTimer');
+            
+            const timer = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerElement.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    timerElement.innerHTML = '<i class="fas fa-exclamation-triangle" style="color: #DC2626;"></i> Waktu Habis!';
+                    document.querySelector('a[href="receipt.html"]').style.display = 'none';
+                }
+                timeLeft--;
+            }, 1000);
+        };
+
+        // Mark as paid and go to receipt
+        function markAsPaid() {
+            localStorage.setItem('streamx_paid', 'true');
+        }
+
+        // Theme toggle (same as index)
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.querySelector('.theme-toggle i');
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+                icon.className = 'fas fa-moon';
+            } else {
+                html.setAttribute('data-theme', 'dark');
+                icon.className = 'fas fa-sun';
+            }
+        }
+
+        // Load theme
+        if (localStorage.getItem('theme') === 'dark' || 
+            (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.querySelector('.theme-toggle i').className = 'fas fa-sun';
+        }
+    </script>

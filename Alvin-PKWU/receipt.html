@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bukti Transaksi - VinStore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark Mode" style="display: none;">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="container">
+        <div class="receipt-card">
+            <!-- Success Animation -->
+            <div id="confetti" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; display: none;"></div>
+            
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 4rem; color: #10B981; animation: bounce 1s infinite;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2 style="color: #059669; margin: 1rem 0;">Transaksi Berhasil!</h2>
+                <p style="color: var(--text-light);">Simpan bukti ini atau cetak untuk keperluan Anda</p>
+            </div>
+
+            <!-- Receipt Header -->
+            <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; text-align: center;">
+                <h3><i class="fas fa-receipt"></i> VinStore</h3>
+                <p>Channel TV & Musik Premium</p>
+                <div style="font-size: 0.9rem; opacity: 0.9;">ID Transaksi: #STRX-<span id="transactionId"></span></div>
+            </div>
+
+            <!-- Customer Details -->
+            <div style="background: var(--bg-card); padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                <h4 style="margin-bottom: 1.5rem;"><i class="fas fa-user"></i> Data Pelanggan</h4>
+                <div class="receipt-item"><span>Nama Lengkap</span><strong id="receiptNama">Loading...</strong></div>
+                <div class="receipt-item"><span>Email</span><strong id="receiptEmail">Loading...</strong></div>
+                <div class="receipt-item"><span>WhatsApp</span><strong id="receiptPhone">Loading...</strong></div>
+            </div>
+
+            <!-- Order Details -->
+            <div style="background: var(--bg-card); padding: 2rem; border-radius: 12px; margin-bottom: 1.5rem;">
+                <h4 style="margin-bottom: 1.5rem;"><i class="fas fa-shopping-cart"></i> Detail Pesanan</h4>
+                <div class="receipt-item"><span>Paket Berlangganan</span><strong id="receiptPaket">Loading...</strong></div>
+                <div class="receipt-item"><span>Tanggal Transaksi</span><strong id="receiptDate">Loading...</strong></div>
+                <div class="receipt-item"><span>Metode Pembayaran</span><strong>Transfer Bank BCA</strong></div>
+                <div class="receipt-item receipt-total"><span>TOTAL BAYAR</span><strong id="receiptTotal">Rp 0</strong></div>
+            </div>
+
+            <!-- Status -->
+            <div style="background: linear-gradient(135deg, #ECFCCB, #D1FAE5); padding: 1.5rem; border-radius: 12px; text-align: center; margin-bottom: 2rem;">
+                <div style="font-size: 1.5rem; color: #059669; font-weight: 700;">
+                    <i class="fas fa-check-double"></i> STATUS: LUNAS
+                </div>
+                <p style="margin-top: 0.5rem;">Akun aktif dalam 5 menit. Cek email/WhatsApp untuk login.</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                <button onclick="printReceipt()" class="btn-modern">
+                    <i class="fas fa-print"></i> Cetak Bukti
+                </button>
+                <button onclick="shareReceipt()" class="btn-modern">
+                    <i class="fas fa-share-alt"></i> Bagikan
+                </button>
+                <a href="index.html" class="btn-modern">
+                    <i class="fas fa-home"></i> Berlangganan Lagi
+                </a>
+            </div>
+
+            <!-- Footer Note -->
+            <div style="text-align: center; padding: 1.5rem; background: #F8FAFC; border-radius: 8px; font-size: 0.9rem; color: var(--text-light);">
+                <i class="fas fa-shield-alt" style="color: #3B82F6;"></i>
+                Terima kasih telah mempercayakan StreamX! Pusat Bantuan: help@streamx.id
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+
+    <script>
+        // Transaction ID generator
+        function generateTransactionId() {
+            return 'STRX' + Date.now().toString(36).toUpperCase();
+        }
+
+        // Confetti effect
+        function createConfetti() {
+            const confetti = document.getElementById('confetti');
+            confetti.style.display = 'block';
+            // Simple canvas confetti
+            const canvas = document.createElement('canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            confetti.appendChild(canvas);
+            const ctx = canvas.getContext('2d');
+            
+            const colors = ['#FF6B6B', '#4ECDC4', '#FFE66D', '#C7CEEA', '#10B981'];
+            const pieces = 100;
+            
+            for(let i = 0; i < pieces; i++) {
+                setTimeout(() => {
+                    ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                    ctx.fillRect(
+                        Math.random() * canvas.width,
+                        canvas.height,
+                        Math.random() * 10 + 5,
+                        Math.random() * 10 + 5
+                    );
+                }, i * 20);
+            }
+            
+            setTimeout(() => {
+                confetti.style.display = 'none';
+                confetti.innerHTML = '';
+            }, 3000);
+        }
+
+        // Load receipt data
+        window.onload = function() {
+            const orderData = JSON.parse(localStorage.getItem('streamx_order'));
+            const isPaid = localStorage.getItem('streamx_paid') === 'true';
+            
+            if (!orderData && !isPaid) {
+                alert('Bukti transaksi tidak ditemukan!');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            // Populate data
+            document.getElementById('receiptNama').textContent = orderData ? orderData.nama : 'Pelanggan Setia';
+            document.getElementById('receiptEmail').textContent = orderData ? orderData.email : '-';
+            document.getElementById('receiptPhone').textContent = orderData ? orderData.phone : '-';
+            document.getElementById('receiptPaket').textContent = orderData ? orderData.paket : 'Paket Premium';
+            document.getElementById('receiptTotal').textContent = orderData ? 
+                `Rp ${parseInt(orderData.total).toLocaleString('id-ID')}` : 'Rp 50.000';
+            document.getElementById('receiptDate').textContent = orderData ? orderData.timestamp : new Date().toLocaleString('id-ID');
+            document.getElementById('transactionId').textContent = generateTransactionId();
+
+            // Success animations
+            setTimeout(createConfetti, 500);
+        };
+
+        // Print receipt
+        function printReceipt() {
+            window.print();
+        }
+
+        // Share receipt (Web Share API or fallback)
+        function shareReceipt() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Bukti Transaksi StreamX',
+                    text: 'Transaksi berhasil! ID: STRX-' + generateTransactionId(),
+                    url: window.location.href
+                });
+            } else {
+                const transactionId = generateTransactionId();
+                navigator.clipboard.writeText(`StreamX Transaksi #${transactionId.slice(-8)} berhasil! Total: Rp${document.getElementById('receiptTotal').textContent}`);
+                alert('ID Transaksi disalin ke clipboard! Kirim ke WhatsApp.');
+            }
+        }
+
+        // Theme toggle (minimal for print page)
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.getAttribute('data-theme') === 'dark') {
+                html.setAttribute('data-theme', 'light');
+            } else {
+                html.setAttribute('data-theme', 'dark');
+            }
+        }
+    </script>
